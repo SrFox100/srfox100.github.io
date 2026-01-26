@@ -233,6 +233,10 @@ a:hover > .project {
     --ProjBg:var(--black);
     --TextColor:var(--red);
 }
+.instrumental {
+    --ProjBg:var(--black);
+    --TextColor:var(--white);
+}
 .home > img {
     background-image: var(--top-neave);
     border-radius: 64px;

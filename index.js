@@ -9,7 +9,11 @@ const rngText =[
   'Chicken!',
   'Ae!',
   'Hey website! Why?',
-  'Veliky Stario knows about you everything...'
+  'Veliky Stario knows about you everything...',
+  'Oe!',
+  'Code ABC listening: ',
+  'Ԙ!',
+  'Понимаете русский?'
 ];
 const rngText2 = [
   'This website contains projects, which was created by me, friend, someone or also by you!',
@@ -19,10 +23,13 @@ const rngText2 = [
   'SrFox maybe will make russian version of website, but hes not promised for that.',
   'Mini pixel icons for projects were drawn by me on Krita. ',
   'This text should be in first sentence, but its not working because javascript.',
-  'Check https://symbl.cc! Very important site for seeking emojis and symbols!'
+  'Check <a href="https://symbl.cc">https://symbl.cc!</a> Very important site for copypasting emojis and symbols!',
+  'Ive got a cat! But hes a active demon.',
+  '2+2=?',
+  'Did you know? Ive an CSS skill! Did you know? Im learning a japanese! Did you know? Ive inspirated this text from Bad History - PUTIN! Did you know? Im love æ, œ, ԙ and ᵫ because they have ye!'
 ];
 const TextOnRand = document.getElementById('rngtxt');
-TextOnRand.innerHTML = rngText[rng(0,7)] + ' ' + rngText2[rng(0,8)];
+TextOnRand.innerHTML = rngText[rng(0,rngText.length)] + ' ' + rngText2[rng(0,rngText2.length)];
 
 function TypeAnim(elementId, speed) {
   let element = document.getElementById(elementId);
