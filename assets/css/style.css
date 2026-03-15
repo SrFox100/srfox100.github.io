@@ -128,18 +128,22 @@ section.projects {
 .projects__list {
     position: relative;
     display: inline-flex;
-    flex-flow: column;
-    flex-wrap: wrap;
+    flex-flow: row;
     gap: 8px;
     z-index: 0;
+    max-width: 100%;
 }
 .project {
     position: relative;
-    width: 600px;
+    width: 36px;
     height: 36px;
     background: var(--ProjBg);
     z-index: 1;
     overflow: hidden;
+    transition: 0.5s ease-in-out;
+}
+.project:hover {
+    width: 620px;
 }
 .project img {
     width: 36px;
@@ -164,7 +168,7 @@ a:hover > .project {
     font-size: 16px;
 }
 .projects__text > p {
-    font-size: 12px;
+    font-size: 10px;
 }
 /*Projects style*/
 .bossfights {
