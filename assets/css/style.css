@@ -131,7 +131,6 @@ section.projects {
     flex-flow: row;
     gap: 8px;
     z-index: 0;
-    max-width: 100%;
 }
 .project {
     position: relative;
