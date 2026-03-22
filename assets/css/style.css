@@ -129,7 +129,8 @@ section.projects {
     position: relative;
     display: inline-flex;
     flex-flow: row;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 4px;
     z-index: 0;
 }
 .project {
@@ -139,10 +140,16 @@ section.projects {
     background: var(--ProjBg);
     z-index: 1;
     overflow: hidden;
-    transition: 0.5s ease-in-out;
+    transition: 0.25s ease-in-out;
+    margin-right: -16px;
 }
+/*
+    Main width - 36px
+    Hovered width - 620px
+*/
 .project:hover {
     width: 620px;
+    margin-right: 0;
 }
 .project img {
     width: 36px;
@@ -158,7 +165,7 @@ section.projects {
     user-select: none;
     max-width: 600px;
     color:var(--TextColor);
-    transition: 0.2s all;
+    /*transition: 0.2s all;*/
 }
 a:hover > .project {
     text-shadow: 2px 1px 4px var(--TextColor)
