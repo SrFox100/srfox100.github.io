@@ -140,7 +140,7 @@ section.projects {
     background: var(--ProjBg);
     z-index: 1;
     overflow: hidden;
-    transition: 0.3s ease-out;
+    transition: 0.3s;
 }
 /*
     Main width - 36px
