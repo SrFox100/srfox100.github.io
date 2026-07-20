@@ -132,24 +132,27 @@ section.projects {
     flex-wrap: wrap;
     gap: 4px;
     z-index: 0;
+    max-width: 1280px;
 }
 .project {
     position: relative;
-    width: 36px;
+    width: 620px;
     height: 36px;
     background: var(--ProjBg);
     z-index: 1;
     overflow: hidden;
     transition: 0.3s;
+    border-radius:6px;
+    box-shadow: inset -1px 1px 2px 0.1px white;
 }
 /*
     Main width - 36px
     Hovered width - 620px
 */
-.project:hover {
+/*.project:hover {
     width: 620px;
     margin-right: 0;
-}
+}*/
 .project img {
     width: 36px;
     height: 36px;
