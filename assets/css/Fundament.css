@@ -1,4 +1,8 @@
 
+@font-face {
+    font-family: "UnifontEx";
+    src: url(../fonts/UnifontExMono.ttf);
+}
 :root {
     --red: #f00;
     --orange: #f70;
@@ -41,18 +45,28 @@
     --gray: hsl(0, 0%, 50%);
     --darkgray: hsl(0, 0%, 25%);
     --black: #000;
+    --rainbow: repeating-linear-gradient(to left, #f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);
+    --neave: repeating-linear-gradient(to left,#9cf,#f9c,#fc9,#9fc,#9cf);
+    --top-rainbow: repeating-linear-gradient(to top, #f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);
+    --top-neave: repeating-linear-gradient(to top, #9cf,#f9c,#fc9,#9fc,#9cf);
 }
 * {
     margin: 0;
     padding: 0;
 }
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
 #snow {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
+    overflow: hidden;
 }
 .snowflake {
     position: absolute;

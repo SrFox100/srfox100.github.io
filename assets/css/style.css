@@ -1,0 +1,210 @@
+
+body {
+    background: var(--ImageLink);
+    background-size:cover;
+    background-attachment: fixed;
+    text-align: center;
+    image-rendering: pixelated;
+}
+h1,h2,h3,h4,h5,h6,p,a {
+    font-family: "UnifontEx";
+}
+h1,h2,h3,h4,h5,h6,p,span {
+    color:var(--white);
+}
+h1 {
+    font-size: 40px;
+}
+h2 {
+    font-size: 36px;
+}
+h3 {
+    font-size: 32px;
+}
+h4 {
+    font-size: 28px;
+}
+h5 {
+    font-size: 24px;
+}
+h6 {
+    font-size: 20px;
+}
+p {
+    font-size: 16px;
+}
+a {
+    color: var(--textboxcolor);
+    text-decoration: underline;
+    transition: 0.3s ease-in-out;
+}
+a:hover {
+    text-decoration: underline;
+    color:var(--textboxcolor2);
+}
+hr {
+    width:100%;
+    border: none;
+    height:2px;
+    background-color: var(--textboxcolor);
+    border-radius: 4px;
+}
+
+.centered {
+    left:50%;
+    transform: translateX(-50%);
+}
+
+.textbox {
+    position: absolute;
+    width:800px;
+    min-height: 200px;
+    background-color: rgba(0,0,0,0.8);
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 0 0 16px 16px;
+    backdrop-filter: blur(4px) contrast(200%);
+    border-left: #aaa5 2px solid;
+    border-right: #aaa5 2px solid;
+    border-bottom: #aaa5 2px solid;
+}
+.textbox::before {
+    content: "";
+    position: absolute;
+    width:840px;
+    height:20px;
+    transform: translateX(-50%);
+    background-color: var(--textboxcolor);
+    background: linear-gradient(
+    135deg,
+        var(--textboxcolor) 25%,
+        var(--textboxcolor2) 25%,
+        var(--textboxcolor2) 50%,
+        var(--textboxcolor) 50%,
+        var(--textboxcolor) 75%,
+        var(--textboxcolor2) 75%,
+        var(--textboxcolor2)
+    );
+    background-size: 40px 40px;
+    animation: textboxmove 4s linear infinite;
+    top:-20px;
+    border-radius: 16px 16px 0 0;
+    border-bottom: #aaa5 2px solid;
+}
+
+.tbcol {
+    color: var(--textboxcolor);
+}
+
+.projects {
+    display: flex;
+    flex-flow: wrap row;
+    justify-content: center;
+    gap: 8px 20px;
+    --size: 60px;
+}
+
+.project {
+    position: relative;
+    height: var(--size);
+    width: 380px;
+    background: var(--projB);
+    border-radius: 8px;
+}
+.project > img {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    left:0;
+    mask-image: -webkit-gradient(linear, left bottom, right bottom, from(rgba(0, 0, 0, 1)), to(rgba(0, 0, 0, 0)));
+    user-select: none;
+    border-radius: 8px 0 0 8px;
+}
+.project > h6, .project > p {
+    position: absolute;
+    left: var(--size);
+    color: var(--projT);
+    user-select: none;
+}
+.project > h6 {
+    top: 0;
+}
+.project > p {
+    font-size: 14px;
+    top: 20px;
+    max-width: 320px;
+    text-align: left;
+}
+
+#scratch {
+    --projB: var(--black);
+    --projT: var(--orange);
+}
+#website {
+    --projB: var(--black);
+    --projT: var(--purple);
+}
+#website > img {
+    mask-image: none;
+    content: '';
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    background: var(--top-neave);
+    background-size: 400% 400%;
+    border-radius: 50%;
+    --slideAnimX: 0;
+    --slideAnimY: -400%;
+    animation: slide 20s linear infinite;
+}
+#ae {
+    background-size: 400% 400%;
+    --slideAnimX: -400%;
+    --slideAnimY: 0;
+    --projB: var(--neave);
+    --projT: var(--black);
+    animation: slide 16s linear infinite;
+}
+#neavetv {
+    --projB: var(--blue);
+    --projT: var(--white);
+}
+#neavetv > h6, #neavetv > p {
+    mix-blend-mode: exclusion;
+}
+#neavetv > img {
+    mask-image: none;
+}
+
+@keyframes textboxmove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 40px;
+  }
+}
+@keyframes slide {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: var(--slideAnimX) var(--slideAnimY);
+    }
+}
+/*Я очень плох в адаптациях, получится как смогу и обновлю сайт. */
+/*@media (max-width: 1200px) {
+    .textbox {
+        max-width: 60%;
+    }
+    .textbox::before {
+        max-width: 100%;
+    }
+    .projects {
+        --size: 80px;
+    }
+    .project {
+        min-width: fit-content;
+        max-width: 90%;
+    }
+}*/

@@ -1,82 +1,122 @@
-const snowContainer = document.getElementById('snow');
-const snowflakes = [];
-const maxSnowflakes = 200;
-const snowflakeCreationInterval = 50;
-const animationFrameDuration = 16;
-let windDirection = 0;
+/** 
+ * 
+ *
+ * @param {number} maxCount
+ * @param {number} minSize
+ * @param {number} maxSize
+ * @param {number} minSpeed
+ * @param {number} maxSpeed
+ * @param {boolean} followMouse
+ * @param {number} angle
+ * @param {number} offset                             
+ */
+function startSnow(
+  maxCount = 80,
+  minSize = 4,
+  maxSize = 12,
+  minSpeed = 1,
+  maxSpeed = 3.5,
+  followMouse = false,
+  angle = 15,
+  offset = 1.2
+) {
+  let container = document.getElementById('snow');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'snow';
+    document.body.appendChild(container);
+  }
 
-function createSnowflake() {
-    if (snowflakes.length >= maxSnowflakes) return;
+  const random = (min, max) => Math.random() * (max - min) + min;
 
-    const snowflake = document.createElement('div');
-    const size = Math.random() * 5 + 2;
-    const left = Math.random() * window.innerWidth;
-    const fallSpeed = Math.random() * 3 + 2;
+  const clampedAngle = Math.max(-75, Math.min(75, angle));
+  const angleRad = (clampedAngle * Math.PI) / 180;
 
-    snowflake.classList.add('snowflake');
-    snowflake.style.width = `${size}px`;
-    snowflake.style.height = `${size}px`;
-    snowflake.style.left = `${left}px`;
-    snowflake.style.top = `-${size}px`;
+  let targetWind = 0;
+  let currentWind = 0;
 
-    snowContainer.appendChild(snowflake);
-    snowflakes.push({ element: snowflake, fallSpeed: fallSpeed });
-}
+  if (followMouse) {
+    window.addEventListener('mousemove', (e) => {
+      const width = Math.max(1, window.innerWidth);
+      targetWind = (e.clientX / width) * 2 - 1;
+    });
+  }
 
-function animateSnowflakes() {
-    for (let i = snowflakes.length - 1; i >= 0; i--) {
-        const snowflake = snowflakes[i];
-        const currentTop = parseFloat(snowflake.element.style.top);
-        const currentLeft = parseFloat(snowflake.element.style.left);
+  const flakes = [];
 
-        snowflake.element.style.top = `${currentTop + snowflake.fallSpeed}px`;
-        snowflake.element.style.left = `${currentLeft + windDirection}px`; // Движение снежинок по ветру
+  function createFlake() {
+    const size = random(minSize, maxSize);
+    const speed = random(minSpeed, maxSpeed);
 
-        if (currentTop > window.innerHeight) {
-            snowflake.element.remove();
-            snowflakes.splice(i, 1);
-        }
+    const el = document.createElement('div');
+    el.className = 'snowflake';
+    el.style.width = `${size}px`;
+    el.style.height = `${size}px`;
+    el.style.opacity = random(0.4, 1).toFixed(2);
 
-        if (parseFloat(snowflake.element.style.left) < 0 || 
-            parseFloat(snowflake.element.style.left) > window.innerWidth) {
-            snowflake.element.remove();
-            snowflakes.splice(i, 1);
-        }
+    container.appendChild(el);
+
+    return {
+      el,
+      size,
+      speed,
+      x: random(0, window.innerWidth),
+      y: -size
+    };
+  }
+
+  const spawnInterval = setInterval(() => {
+    if (flakes.length >= maxCount) {
+      clearInterval(spawnInterval);
+      return;
     }
-}
-function handleResize() {
-    for (const snowflake of snowflakes) {
-        const currentLeft = parseFloat(snowflake.element.style.left);
-        if (currentLeft > window.innerWidth) {
-            snowflake.element.style.left = `${window.innerWidth - 5}px`;
-        } else if (currentLeft < 0) {
-            snowflake.element.style.left = `0px`;
-        }
-    }
-}
+    flakes.push(createFlake());
+  }, 80);
 
-window.addEventListener('resize', handleResize);
+  let lastTime = performance.now();
 
-function handleMouseMove(event) {
-    const centerX = window.innerWidth / 2;
-    const mouseX = event.clientX;
-    
-    windDirection = ((mouseX - centerX) / centerX)*4;
-}
+  function animate(now) {
+    const dt = Math.min((now - lastTime) / 16.667, 3);
+    lastTime = now;
 
-function startSnowfall() {
-    setInterval(() => {
-        createSnowflake();
-    }, snowflakeCreationInterval);
+    const width = window.innerWidth;
+    const height = window.innerHeight;
 
-    function animate() {
-        animateSnowflakes();
-        setTimeout(animate, animationFrameDuration);
+    if (followMouse) {
+      currentWind += (targetWind - currentWind) * Math.min(1, 0.05 * dt);
     }
 
-    animate();
+    for (const flake of flakes) {
+      if (followMouse) {
+        flake.y += flake.speed * dt;
+        flake.x += currentWind * flake.speed * offset * dt;
+      } else {
+        flake.x += Math.sin(angleRad) * flake.speed * dt;
+        flake.y += Math.cos(angleRad) * flake.speed * dt;
+      }
+
+      if (flake.y > height + flake.size) {
+        flake.y = -flake.size;
+        flake.x = random(0, width);
+      }
+
+      if (flake.x > width + flake.size) {
+        flake.x = -flake.size;
+      } else if (flake.x < -flake.size) {
+        flake.x = width + flake.size;
+      }
+
+      flake.el.style.transform = `translate3d(${flake.x}px, ${flake.y}px, 0)`;
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
 }
 
-window.addEventListener('mousemove', handleMouseMove);
+if (backgroundMonth == 'Winter') {
+  startSnow(100, 2, 8, 2, 8, true, 45, 1.5);
+}
 
-startSnowfall();
+// startSnow(100, 4, 14, 1, 4, true, 0);
