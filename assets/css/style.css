@@ -36,7 +36,7 @@ p {
 a {
     color: var(--textboxcolor);
     text-decoration: underline;
-    transition: 0.3s ease-in-out;
+    transition: 0.2s ease-in-out;
 }
 a:hover {
     text-decoration: underline;
@@ -63,7 +63,7 @@ hr {
     padding: 20px;
     margin-top: 20px;
     border-radius: 0 0 16px 16px;
-    backdrop-filter: blur(4px) contrast(200%);
+    backdrop-filter: blur(2px) contrast(150%);
     border-left: #aaa5 2px solid;
     border-right: #aaa5 2px solid;
     border-bottom: #aaa5 2px solid;
@@ -125,6 +125,9 @@ hr {
     left: var(--size);
     color: var(--projT);
     user-select: none;
+    text-align: left;
+    max-width: 320px;
+    transition: 0.2s ease-in-out;
 }
 .project > h6 {
     top: 0;
@@ -132,8 +135,9 @@ hr {
 .project > p {
     font-size: 14px;
     top: 20px;
-    max-width: 320px;
-    text-align: left;
+}
+.project:hover > h6, .project:hover > p {
+    text-shadow: 2px 2px 4px var(--projT);
 }
 
 #scratch {
