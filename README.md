@@ -1,3 +1,3 @@
-# Home website
-This website is hub for my websites, projects and games.
-GitHub is a hoster of home website.
+# Сайт SrFox'а
+Это мой личный сайт для хранения и рассылки моего творчества.
+На сайте есть архив старых версий сайта.
