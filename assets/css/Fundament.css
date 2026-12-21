@@ -70,9 +70,8 @@ ul {
 }
 .snowflake {
     position: absolute;
-    width: 10px;
-    height: 10px;
-    background: white;
+    color:var(--white);
+    background-color: var(--white);
     border-radius: 50%;
     pointer-events: none;
     z-index: 99;
