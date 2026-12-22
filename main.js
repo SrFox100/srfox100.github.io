@@ -37,7 +37,7 @@ document.documentElement.style.setProperty('--ImageLink', timeLink);
 
 console.log('На этот момент - ', backgroundMonth + backgroundTime);
 
-neavetv_colors = ['red','orange','yellow','salad','green','turquoise','cyan','azure','blue','purple','magenta','crimson'];
+neavetv_colors = ['red','orange','yellow','salad','green','turquoise','cyan','azure','blue','purple','magenta','crimson','black','white'];
 
 document.addEventListener("DOMContentLoaded", () => {
     const neavetv = document.querySelector('#neavetv');
